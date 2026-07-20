@@ -1,0 +1,41 @@
+{
+  "name": "zed-vue-standalone",
+  "version": "0.1.0",
+  "description": "Standalone Volar language server for the Zed editor",
+  "license": "Apache-2.0",
+  "packageManager": "pnpm@10.0.0",
+  "main": "./dist/index.cjs",
+  "files": ["dist"],
+  "scripts": {
+    "build": "tsdown",
+    "dev": "tsdown --watch",
+    "release": "cargo build --release --target wasm32-unknown-unknown && tsdown"
+  },
+  "dependencies": {
+    "@volar/language-server": "^2.4.28",
+    "@vue/language-core": "^3.3.7",
+    "@vue/language-service": "^3.3.7",
+    "volar-service-typescript": "^0.0.71",
+    "typescript": "~6.0.3"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "tsdown": "^0.22.0"
+  },
+  "pnpm": {
+    "patchedDependencies": {
+      "@vue/language-core@3.3.7": "patches/@vue__language-core@3.3.7.patch",
+      "@volar/language-server@2.4.28": "patches/@volar__language-server@2.4.28.patch",
+      "@volar/typescript@2.4.28": "patches/@volar__typescript@2.4.28.patch",
+      "volar-service-typescript@0.0.71": "patches/volar-service-typescript@0.0.71.patch"
+    }
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/penjj/zed-vue-ext"
+  },
+  "keywords": ["zed", "vue", "volar", "language-server", "lsp"]
+}

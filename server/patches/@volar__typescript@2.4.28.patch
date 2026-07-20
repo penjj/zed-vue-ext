@@ -1,0 +1,18 @@
+diff --git a/lib/node/proxyCreateProgram.js b/lib/node/proxyCreateProgram.js
+index 9ecbeede42ae5d0c50014efea9e4b033daef814a..a5492083f157ce660e82b28bab36252419d89a63 100644
+--- a/lib/node/proxyCreateProgram.js
++++ b/lib/node/proxyCreateProgram.js
+@@ -57,7 +57,12 @@ function proxyCreateProgram(ts, original, create) {
+                 }
+                 language = (0, language_core_1.createLanguage)([
+                     ...languagePlugins,
+-                    { getLanguageId: common_1.resolveFileLanguageId },
++                    { getLanguageId: (id) => {
++                        const idStr = id && typeof id === 'object' && typeof id.fsPath === 'string'
++                            ? id.fsPath
++                            : (typeof id === 'object' ? id.toString() : id);
++                        return common_1.resolveFileLanguageId(idStr);
++                    } },
+                 ], new language_core_1.FileMap(ts.sys.useCaseSensitiveFileNames), (fileName, includeFsFiles) => {
+                     if (includeFsFiles && !sourceFileSnapshots.has(fileName)) {
+                         const sourceFileText = originalHost.readFile(fileName);

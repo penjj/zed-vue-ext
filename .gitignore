@@ -10,3 +10,11 @@ grammars/
 #
 
 /target
+
+#
+# Node / TypeScript
+#
+
+server/node_modules/
+dist/
+*.tsbuildinfo

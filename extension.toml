@@ -1,17 +1,15 @@
 id = "vue"
-name = "Vue"
-description = "Vue support."
-version = "0.4.0"
+name = "Vue (Standalone)"
+description = "Vue language support with standalone Volar server (no external tsserver required). Forked from zed-industries/vue."
+version = "0.1.0"
 schema_version = 1
-authors = ["Zed Industries <support@zed.dev>"]
-repository = "https://github.com/zed-extensions/vue"
+authors = ["penjj <peng.j.1995@gmail.com>"]
+repository = "https://github.com/penjj/zed-vue-ext"
 
 [language_servers.vue-language-server]
-name = "Vue Language Server"
+name = "Vue Language Server (Standalone)"
 language = "Vue.js"
 language_ids = { "Vue.js" = "vue" }
-# REFACTOR is explicitly disabled, as vue-lsp does not adhere to LSP protocol for code actions with these - it
-# sends back a CodeAction with neither `command` nor `edits` fields set, which is against the spec.
 code_action_kinds = ["", "quickfix", "refactor.rewrite"]
 
 [grammars.vue]

@@ -1,0 +1,23 @@
+diff --git a/lib/plugins/semantic.js b/lib/plugins/semantic.js
+index f7bb369210f31b16804d770bfb26c22efd89ecd4..e955d36743cec593f2303964cb89d25214773f67 100644
+--- a/lib/plugins/semantic.js
++++ b/lib/plugins/semantic.js
+@@ -540,7 +540,17 @@ function create(ts, { disableAutoImportCache = false, isValidationEnabled = asyn
+                     }
+                     const fileName = ctx.uriToFileName(uri);
+                     const offset = document.offsetAt(position);
+-                    const info = (0, shared_1.safeCall)(() => ctx.languageService.getQuickInfoAtPosition(fileName, offset));
++                    const txt = document.getText();
++                    const info = (0, shared_1.safeCall)(() => {
++                        const result = ctx.languageService.getQuickInfoAtPosition(fileName, offset);
++                        if (result) return result;
++                        // Fallback: try nearby offsets in case source map is slightly misaligned
++                        for (let i = Math.max(0, offset - 5); i <= Math.min(txt.length - 1, offset + 5); i++) {
++                            if (i === offset) continue;
++                            const r = ctx.languageService.getQuickInfoAtPosition(fileName, i);
++                            if (r) return r;
++                        }
++                    });
+                     if (!info) {
+                         return;
+                     }

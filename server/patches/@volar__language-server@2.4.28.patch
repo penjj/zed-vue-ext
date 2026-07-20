@@ -1,0 +1,13 @@
+diff --git a/lib/project/typescriptProjectLs.js b/lib/project/typescriptProjectLs.js
+index ef867e789860e13a06be62d927634c65df3ae3eb..2e6b7f8824e21ae52e9e0e264c93c52651aa675a 100644
+--- a/lib/project/typescriptProjectLs.js
++++ b/lib/project/typescriptProjectLs.js
+@@ -76,7 +76,7 @@ async function createTypeScriptLS(ts, tsLocalized, tsconfig, server, serviceEnv,
+     const language = (0, language_service_1.createLanguage)([
+         { getLanguageId: uri => server.documents.get(uri)?.languageId },
+         ...languagePlugins,
+-        { getLanguageId: uri => (0, typescript_1.resolveFileLanguageId)(uri.path) },
++        { getLanguageId: uri => (0, typescript_1.resolveFileLanguageId)(typeof uri === 'object' && uri !== null ? uri.path : uri) },
+     ], (0, language_service_1.createUriMap)(sys.useCaseSensitiveFileNames), (uri, includeFsFiles) => {
+         const syncedDocument = server.documents.get(uri);
+         let snapshot;

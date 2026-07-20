@@ -1,0 +1,29 @@
+diff --git a/lib/plugins/file-vue.js b/lib/plugins/file-vue.js
+index a1a383a1b99bb31221aa225f8babfa45ef08202d..89b8d4a65819e7acb4ecc7cefe6a4494e76b1997 100644
+--- a/lib/plugins/file-vue.js
++++ b/lib/plugins/file-vue.js
+@@ -5,6 +5,9 @@ const plugin = ({ vueCompilerOptions }) => {
+     return {
+         version: 2.2,
+         getLanguageId(fileName) {
++            if (typeof fileName !== 'string' && fileName && typeof fileName.fsPath === 'string') {
++                fileName = fileName.fsPath;
++            }
+             if (vueCompilerOptions.extensions.some(ext => fileName.endsWith(ext))) {
+                 return 'vue';
+             }
+diff --git a/lib/plugins/vue-tsx.js b/lib/plugins/vue-tsx.js
+index 116695bf89875277a121859e4f61f1ff63fa4f0c..bf7577bb144192a51a9853b51c06a755d1fede74 100644
+--- a/lib/plugins/vue-tsx.js
++++ b/lib/plugins/vue-tsx.js
+@@ -84,6 +84,10 @@ const plugin = ({ modules: { typescript: ts }, vueCompilerOptions, }) => {
+ };
+ exports.default = plugin;
+ function useCodegen(ts, vueCompilerOptions, fileName, ir) {
++    // Standalone mode may hand us a vscode-uri URI object instead of a string path.
++    if (fileName && typeof fileName !== 'string' && typeof fileName.fsPath === 'string') {
++        fileName = fileName.fsPath;
++    }
+     const getResolvedOptions = (0, alien_signals_1.computed)(() => {
+         const options = (0, vueCompilerOptions_1.parseVueCompilerOptions)(ir.comments);
+         if (options) {
