@@ -1,6 +1,6 @@
 {
   "name": "zed-vue-standalone",
-  "version": "0.1.0",
+  "version": "0.1.2",
   "description": "Standalone Volar language server for the Zed editor",
   "license": "Apache-2.0",
   "packageManager": "pnpm@10.0.0",
@@ -16,6 +16,9 @@
     "@vue/language-core": "^3.3.7",
     "@vue/language-service": "^3.3.7",
     "volar-service-typescript": "^0.0.71",
+    "vscode-css-languageservice": "^6.0.0",
+    "vscode-html-languageservice": "^5.0.0",
+    "vscode-json-languageservice": "^5.0.0",
     "typescript": "~6.0.3"
   },
   "devDependencies": {

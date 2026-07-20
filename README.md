@@ -1,60 +1,66 @@
-# Zed Vue
+# Vue Standalone for Zed
 
-A [Vue](https://vuejs.org/) extension for [Zed](https://zed.dev).
+Vue language support for [Zed](https://zed.dev) using a **standalone Volar server** — no external tsserver required.
+
+> Forked from [zed-industries/vue](https://github.com/zed-industries/vue).
+> Uses Volar's standalone mode to run TypeScript intelligence in-process.
+
+## Installation
+
+### From Source
+
+```sh
+git clone https://github.com/penjj/zed-vue-ext
+cd zed-vue-ext/server
+pnpm install
+pnpm build
+cd ..
+```
+
+Then in Zed: `Cmd+Shift+P` → `zed: install dev extension` → select the `zed-vue-ext` directory. Restart Zed.
+
+## Why Standalone?
+
+The official Vue extension delegates TypeScript work (hover, completion, go-to-definition)
+to an external `tsserver` process, which does not work correctly in Zed.
+
+This extension uses Volar's **standalone mode** — a complete TypeScript language service
+runs in-process, so all features work on `.vue` files out of the box.
 
 ## Development
 
-To develop this extension, see the [Developing Extensions](https://zed.dev/docs/extensions/developing-extensions) section of the Zed docs.
+### Prerequisites
 
-## Initialization Options
+- [Rust](https://www.rust-lang.org/) (via rustup)
+- [Node.js](https://nodejs.org/) >= 18
+- [pnpm](https://pnpm.io/) >= 10
 
-### Specifying location of TypeScript SDK
+### Build
 
-By default, this extension assumes that you are working in a project with a `node_modules` directory, and searches for
-the TypeScript SDK inside that directory.
+```sh
+cd server && pnpm install && pnpm build    # Build the TypeScript server
+cargo build --release --target wasm32-unknown-unknown  # Build the WASM extension
+```
 
-This may not always be true; for example, when working in a project that uses Yarn PnP, there is no `node_modules`. For
-editor support, the [documented](https://yarnpkg.com/getting-started/editor-sdks) approach is to run something like
-`yarn dlx @yarnpkg/sdks`. In that case, you can provide the following initialization options in your Zed settings:
+## Settings
+
+Same as the official extension. Configure under `lsp.vue-standalone`:
 
 ```json
 {
   "lsp": {
-    "vue": {
-      "initialization_options": {
-        "typescript": {
-          "tsdk": ".yarn/sdks/typescript/lib"
-        }
+    "vue-standalone": {
+      "settings": {
+        "vue.inlayHints.inlineHandlerLeading": true,
+        "vue.inlayHints.missingProps": true,
+        "vue.inlayHints.optionsWrapper": true,
+        "vue.inlayHints.vBindShorthand": true
       }
     }
   }
 }
 ```
 
-## Settings Options
+## License
 
-`lsp.vue.settings` is passed through to the Vue language server (Volar / [`vuejs/language-tools`](https://github.com/vuejs/language-tools)). The following settings are enabled by default:
-
-```jsonc
-{
-  "lsp": {
-    "vue": {
-      "settings": {
-        // Display inlay hints for the `$event` parameter in inline event handlers.
-        "vue.inlayHints.inlineHandlerLeading": true,
-        // Display hints when required component props are missing in templates.
-        "vue.inlayHints.missingProps": true,
-        // Display inlay hints for patterns that wrap component options.
-        "vue.inlayHints.optionsWrapper": true,
-        // Display inlay hints related to `v-bind` shorthand (`:`).
-        "vue.inlayHints.vBindShorthand": true,
-      },
-    },
-  },
-}
-```
-
-You can find the upstream settings configuration schema [`here`](https://github.com/vuejs/language-tools/blob/ee5041d27940cf6f9a5150635d3b13140a9dff54/extensions/vscode/package.json#L252).
-
-> [!NOTE]
-> Some settings (e.g. `vue.editor.focusMode`) may not take effect.
+Apache-2.0

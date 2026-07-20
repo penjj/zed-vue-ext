@@ -37,6 +37,15 @@ importers:
       volar-service-typescript:
         specifier: ^0.0.71
         version: 0.0.71(patch_hash=ab5218b36b7f71830ecd88992a8e871fa9e36b3ed9d2cb15aeff457c48f28b1d)(@volar/language-service@2.4.28)
+      vscode-css-languageservice:
+        specifier: ^6.0.0
+        version: 6.3.10
+      vscode-html-languageservice:
+        specifier: ^5.0.0
+        version: 5.6.2
+      vscode-json-languageservice:
+        specifier: ^5.0.0
+        version: 5.7.2
     devDependencies:
       '@types/node':
         specifier: ^22.0.0

@@ -1,5 +1,5 @@
-id = "vue"
-name = "Vue (Standalone)"
+id = "vue-standalone"
+name = "Vue Standalone"
 description = "Vue language support with standalone Volar server (no external tsserver required). Forked from zed-industries/vue."
 version = "0.1.0"
 schema_version = 1

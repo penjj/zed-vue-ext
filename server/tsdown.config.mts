@@ -8,6 +8,12 @@ export default defineConfig({
   clean: true,
   dts: false,
   shims: true,
-  noExternal: [],
-  external: [/^(?!\.\/|\.\.\/)/],
+  deps: {
+    alwaysBundle: [/@volar\//, /@vue\//, /volar-service-typescript/],
+  },
+  external: [
+    'vscode-json-languageservice',
+    'vscode-css-languageservice',
+    'vscode-html-languageservice',
+  ],
 })
